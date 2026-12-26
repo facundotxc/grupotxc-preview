@@ -808,6 +808,129 @@
       .dj-chip { flex: 0 0 102px; }
       .dj-chip img { height: 118px; }
     }
+
+    /* ================= V5 METICULOUS ART-DIRECTION POLISH ================= */
+    /* Topbar contrast safety over bright video frames */
+    .topbar { background: linear-gradient(180deg, rgba(5,4,5,0.72) 0%, rgba(5,4,5,0) 100%); }
+    .top-back { color: rgba(255,255,255,0.9); text-shadow: 0 1px 10px rgba(0,0,0,0.7); }
+    .hero-h1 .accent { color: #FF2E4B; text-shadow: 0 4px 36px rgba(0,0,0,0.85), 0 0 40px rgba(255,30,60,0.48); }
+    .scroll-cue { color: rgba(255,255,255,0.78); }
+
+    /* Featured cards: zero overlap over poster artwork + single-line pill buttons */
+    .feat-card { grid-template-columns: 0.88fr 1.12fr; align-items: stretch; }
+    .feat-media { position: relative; min-height: 0; aspect-ratio: 4 / 5; background: #0C080B; }
+    .feat-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .feat-kicker {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 3px;
+      background: rgba(255,30,60,0.16); color: #FF8A9A; border: 1px solid rgba(255,30,60,0.42);
+      margin-bottom: 10px;
+    }
+    .feat-card.gold-edge .feat-kicker {
+      background: rgba(228,184,110,0.16); color: var(--gold); border-color: rgba(228,184,110,0.45);
+    }
+    .feat-foot .btn-solid-red, .feat-foot .btn-solid-gold {
+      white-space: nowrap; flex-shrink: 0; padding: 0 20px; min-height: 42px;
+    }
+
+    /* Week cards: FULL unobstructed posters (4/5 ratio, zero text cut, zero head crop) */
+    .wk-frame { aspect-ratio: 4 / 5; background: #0B080A; border: 1px solid rgba(255,255,255,0.08); }
+    .wk-frame img { width: 100%; height: 100%; object-fit: contain; background: #0B080A; }
+    .wk-meta {
+      padding: 14px 2px 14px; border-bottom: 1px solid var(--hair);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .wk-top-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .wk-date-pill {
+      font-family: var(--f-mega); font-size: 0.85rem; letter-spacing: 0.05em; color: var(--red);
+    }
+    .wk-price-pill {
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .wk-meta h4 { font-family: var(--f-disp); font-size: 1.02rem; margin: 2px 0 0; line-height: 1.22; }
+    .wk-meta small { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
+
+    /* Calendar: strict equal-width columns everywhere (fixes mobile collapse!) */
+    .cal-dow { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .cal-cell { min-width: 0; overflow: hidden; }
+    .cal-num { color: rgba(255,255,255,0.68); }
+    .cal-chip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cal-dots { display: none; gap: 4px; margin-top: auto; flex-wrap: wrap; }
+    .cal-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+    .cal-dot.gold { background: var(--gold); }
+    .cal-dot.soft { background: rgba(255,255,255,0.65); }
+    .cal-day-detail {
+      display: none; margin-top: 14px; padding: 16px; border-radius: 8px;
+      background: #120C10; border: 1px solid rgba(255,30,60,0.36);
+    }
+    .cal-day-detail.open { display: block; animation: fadeIn .25s ease; }
+
+    /* DJ Stage: cohesive dark-club cinematic color grading over studio backgrounds */
+    .dj-player-media {
+      filter: contrast(1.08) saturate(0.86) brightness(0.96);
+    }
+    .dj-player-frame::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background:
+        radial-gradient(circle at 50% 35%, transparent 38%, rgba(7,5,7,0.72) 100%),
+        linear-gradient(180deg, rgba(255,30,60,0.08) 0%, transparent 36%, rgba(7,5,7,0.88) 100%);
+      mix-blend-mode: normal;
+    }
+    .dj-chip { flex: 0 0 142px; }
+    .dj-chip-label {
+      font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dj-chip img { filter: grayscale(100%) contrast(1.1); }
+    .dj-chip.active img { filter: grayscale(0%) saturate(0.88) contrast(1.06); }
+
+    /* Gallery: balanced 4x2 editorial grid with face-safe framing (zero dead gap!) */
+    .wall {
+      columns: initial;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+    }
+    .wall-item {
+      aspect-ratio: 4 / 3; margin-bottom: 0; border-radius: 4px;
+    }
+    .wall-item img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
+    }
+
+    /* Mobile VIP fast-tap zone pills (legible complement to schematic SVG) */
+    .vip-mob-pills { display: none; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
+    .vip-mob-btn {
+      min-height: 46px; padding: 8px 12px; border-radius: 8px; text-align: left;
+      background: #100B0F; border: 1px solid var(--hair); color: var(--soft);
+      font-size: 0.76rem; font-weight: 700; transition: all .2s;
+    }
+    .vip-mob-btn.active { border-color: var(--gold); background: rgba(228,184,110,0.16); color: #FFF; }
+    .vip-mob-btn small { display: block; font-size: 0.64rem; color: var(--gold); font-weight: 600; margin-top: 2px; }
+
+    @media (max-width: 1024px) {
+      .feat-card { grid-template-columns: 1fr; }
+      .feat-media { aspect-ratio: 4 / 5; max-height: 420px; }
+      .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 740px) {
+      .cal-cell { min-height: 54px; padding: 7px 5px; align-items: center; }
+      .cal-num { font-size: 0.85rem; width: 100%; justify-content: center; }
+      .cal-cell .cal-chip { display: none; }
+      .cal-dots { display: flex; justify-content: center; margin-top: 6px; }
+      .cal-cell.selected { border-color: var(--red); background: rgba(255,30,60,0.18); }
+      .cal-today-tag { display: none; }
+      .vip-mob-pills { display: grid; }
+      .floorplan-wrap { display: none; }
+      .dj-chip { flex: 0 0 124px; }
+      .mob-capsule { padding: 5px; bottom: calc(10px + env(safe-area-inset-bottom)); }
+      .cap-btn { min-height: 42px; font-size: 0.68rem; }
+      .mega-footer { padding-bottom: 120px; }
+      section[id], div[id] { scroll-margin-bottom: 84px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .dj-player-media, .dj-laser-sweep, .dj-stage-name { animation: none !important; }
     }
@@ -933,7 +1056,7 @@
       <div id="weekView">
         <div class="featured-duo" id="featuredDuo"></div>
         <div class="week-head">
-          <span>Resto de la semana · Diciembre – Enero</span>
+          <span>Próximas fechas · En orden cronológico</span>
           <button type="button" onclick="setAgendaMode('cal')" style="font-size:0.72rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold);">Ver mes completo →</button>
         </div>
         <div class="week-grid" id="weekGrid"></div>
@@ -950,6 +1073,7 @@
           <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
         </div>
         <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-day-detail" id="calDayDetail"></div>
       </div>
     </section>
 
@@ -958,7 +1082,7 @@
       <section class="sec" style="padding-bottom: 24px;">
         <div class="sec-top rev" style="margin-bottom: 12px;">
           <div>
-            <span class="idx-label">02 / Presentación de cabina · 301 /djs → /artistas</span>
+            <span class="idx-label">02 / Presentación de cabina</span>
             <h2 class="mega-title">09 <span class="outline">RESIDENTES</span></h2>
           </div>
           <p class="sec-note">Estilo presentación de equipo: cada DJ entra en escena con movimiento, foco de estadio y cambio fluido al pasar al siguiente.</p>
@@ -986,7 +1110,7 @@
               <button type="button" class="cal-nav-btn" onclick="stepDj(1)" aria-label="Siguiente DJ">›</button>
               <a id="djStageLink" class="btn-solid-red" href="https://texaco.grupotxc.com/artistas" target="_blank" rel="noopener">Ver fechas del DJ →</a>
             </div>
-            <div class="dj-clip-note">✦ Demo con cámara lenta/Ken Burns · En producción reproduce automáticamente el vídeo corto de 4 s de cada DJ (<code>dj.mp4</code> / <code>webm</code>) al seleccionarlo.</div>
+            
           </div>
         </div>
       </div>
@@ -1050,6 +1174,12 @@
           </svg>
         </div>
 
+        <div class="vip-mob-pills" id="vipMobPills" aria-label="Selecciona zona VIP">
+          <button type="button" class="vip-mob-btn active" data-zone="Cabina DJ VIP">01 · Cabina DJ<small>Más solicitada</small></button>
+          <button type="button" class="vip-mob-btn" data-zone="Sala Principal">02 · Sala Principal<small>4–12 personas</small></button>
+          <button type="button" class="vip-mob-btn" data-zone="Pack Cumpleaños & Grupos">03 · Cumpleaños<small>Desde 15 €</small></button>
+          <button type="button" class="vip-mob-btn" data-zone="Terraza VIP">04 · Terraza VIP<small>Tardeo &amp; cócteles</small></button>
+        </div>
         <div class="vip-detail">
           <span class="idx-label" style="color:var(--gold);">Zona seleccionada</span>
           <h3 class="vip-zone-name" id="vipZoneTitle">Cabina DJ VIP</h3>
@@ -1096,7 +1226,7 @@
           <span class="idx-label">05 / Universo Texaco</span>
           <h2 class="mega-title">TODO EN <span class="outline">TEXACO</span></h2>
         </div>
-        <p class="sec-note">Acceso directo a las 4 líneas clave de tu web actual — ahora preparadas para posicionar cada búsqueda por separado en Google.</p>
+        <p class="sec-note">Cuatro formas de vivir Texaco en Playa de San Juan, abiertas todos los días desde las 16:00.</p>
       </div>
 
       <div class="index-rows rev">
@@ -1109,7 +1239,7 @@
         <a class="idx-row" href="https://texaco.grupotxc.com/monologos" target="_blank" rel="noopener">
           <span class="idx-num">02</span>
           <span class="idx-name">Monólogos</span>
-          <span class="idx-desc">Cómicos nacionales en Playa de San Juan con cena y fiesta después (Schema ComedyEvent).</span>
+          <span class="idx-desc">Cómicos nacionales en Playa de San Juan con cena y fiesta después en un ambiente único.</span>
           <span class="idx-go">Abrir →</span>
         </a>
         <a class="idx-row" href="https://texaco.grupotxc.com/eventos" target="_blank" rel="noopener">
@@ -1131,7 +1261,7 @@
     <section class="sec" id="ubicacion" style="padding-top: 24px;">
       <div class="loc-grid rev">
         <div>
-          <span class="idx-label">06 / Ubicación canónica</span>
+          <span class="idx-label">06 / Dónde estamos</span>
           <h2 class="mega-title" style="margin-bottom:22px;">AV. COSTA <span class="outline">BLANCA 128</span></h2>
           <p style="color:var(--soft); font-size:0.98rem; margin:0 0 24px;">
             03540 Playa de San Juan, Alicante. Abierto todos los días de <strong>16:00 a 03:30</strong>.<br />
@@ -1179,7 +1309,7 @@
   <div class="sheet-bg" id="evSheet" role="dialog" aria-modal="true">
     <button type="button" class="close-x" onclick="closeBg('evSheet')" aria-label="Cerrar">✕</button>
     <div class="sheet">
-      <img id="sImg" src="" alt="" />
+      <img id="sImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
       <div>
         <span class="idx-label" id="sCat"></span>
         <h3 id="sTitle" style="font-family:var(--f-mega); font-size:2.1rem; line-height:0.96; text-transform:uppercase; margin:0 0 12px;"></h3>
@@ -1201,7 +1331,7 @@
     <button type="button" class="close-x" onclick="closeBg('lbSheet')" aria-label="Cerrar">✕</button>
     <div class="lb-wrap">
       <button type="button" class="lb-nav lb-prev" onclick="stepLb(-1)" aria-label="Anterior">‹</button>
-      <img id="lbImg" class="lb-img" src="" alt="Foto real de Texaco Alicante" />
+      <img id="lbImg" class="lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Foto real de Texaco Alicante" />
       <button type="button" class="lb-nav lb-next" onclick="stepLb(1)" aria-label="Siguiente">›</button>
     </div>
   </div>
@@ -1215,7 +1345,7 @@
 
   <script>
     const EVENTS = [{"id": "01", "cat": "tardeo", "day": "31", "mon": "DIC", "dow": "JUE", "label": "Tardevieja · Bonocopas", "title": "TARDEVIEJA", "slug": "/programacion/tardevieja-texaco-31-dic-2026", "desc": "La última tarde del año empieza a las 16:00 h en Playa de San Juan. Reúne a tu mesa y asegura tu Bonocopa anticipada de 2, 5 o 10 copas.", "price": "10 €", "sub": "Bonocopas 2 (10 €) · 5 (25 €) · 10 (45 €)", "poster": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_800/v1796212758/pool/l9jhiswmnzkywrxttpdk.png", "url": "https://texaco.grupotxc.com/programacion/6b0ff47a5fb12a35722d6d3d", "offers": [{"name": "Tardeo Bonocopa 2 Copas", "price": "10.00"}, {"name": "Tardeo Bonocopa 5 Copas", "price": "25.00"}, {"name": "Tardeo Bonocopa 10 Copas", "price": "45.00"}]}, {"id": "02", "cat": "fiesta", "day": "31", "mon": "DIC", "dow": "JUE", "label": "Nochevieja · 2 Ambientes", "title": "NOCHEVIEJA 2026", "slug": "/programacion/nochevieja-2026-texaco-alicante", "desc": "Despedimos 2026 y abrimos 2027 en Texaco con 2 ambientes, 2 copas incluidas y la mayor producción de noche de San Juan.", "price": "20 €", "sub": "2 copas incluidas · 2 ambientes · Producción especial", "poster": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_800/v1794048972/pool/g2m32wjlbngjrgwq0aip.png", "url": "https://texaco.grupotxc.com/programacion/6ae4803dbe02585ed954ec67", "offers": [{"name": "Entrada Nochevieja 2.0", "price": "20.00"}]}, {"id": "03", "cat": "paellas", "day": "03", "mon": "ENE", "dow": "DOM", "label": "Paellas 2.0 · Reyes", "title": "DOMINGOS TEXACO - Edición Reyes", "slug": "/programacion/domingos-texaco-edicion-reyes-3-ene-2027", "desc": "Estrenamos las paellas de 2027 con edición especial Reyes: paella, tardeo en terraza, mucho perreo, Pack Cumpleaños y sorpresas.", "price": "15 €", "sub": "Edición especial Reyes + Pack Cumpleaños", "poster": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_800/v1797622444/pool/k7qhyfxe7umw0cfzp0az.png", "url": "https://texaco.grupotxc.com/programacion/6b258a8e44de18a21317961a", "offers": [{"name": "PAELLAS TEXACO 2.0", "price": "15.00"}, {"name": "Pack Cumpleaños", "price": "15.00"}]}, {"id": "04", "cat": "paellas", "day": "27", "mon": "DIC", "dow": "DOM", "label": "Paellas 2.0 · Tardeo", "title": "DOMINGOS TEXACO - El Último del año", "slug": "/programacion/domingos-texaco-ultimo-del-ano-27-dic", "desc": "El último domingo del año se vive sin prisas: comida, tardeo y fiesta en el mismo sitio desde mediodía.", "price": "15 €", "sub": "Desde mediodía · Paella + tardeo + perreo", "poster": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_800/v1795091174/pool/vuhczmxdekqpxksgdxm2.png", "url": "https://texaco.grupotxc.com/programacion/6afd6a546d5ec93c6e56e58e", "offers": [{"name": "PAELLAS TEXACO 2.0", "price": "15.00"}, {"name": "Pack Cumpleaños", "price": "15.00"}]}, {"id": "05", "cat": "fiesta", "day": "01", "mon": "ENE", "dow": "VIE", "label": "Año Nuevo · 16:00", "title": "Viernes Texaco", "slug": "/programacion/viernes-texaco-1-ene-2027", "desc": "Primer viernes de 2027 desde las 16:00 h junto al mar. Terraza, música y sesión de noche con entrada gratuita.", "price": "Gratis", "sub": "Entrada gratuita · Terraza y sesión nocturna", "poster": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_800/v1797623052/pool/lfsgsxplojfs9qkw4ag6.png", "url": "https://texaco.grupotxc.com/programacion/6b258ced44de18a213179c0b", "offers": [{"name": "Entrada Gratuita ", "price": "0.00"}]}, {"id": "06", "cat": "fiesta", "day": "02", "mon": "ENE", "dow": "SÁB", "label": "Fin de Semana · 16:00", "title": "Sábado Texaco", "slug": "/programacion/sabado-texaco-2-ene-2027", "desc": "Sábado de tardeo en terraza desde las 16:00 y cabina de DJs residentes hasta las 03:30. Entrada gratuita.", "price": "Gratis", "sub": "Entrada gratuita · Cabina de residentes", "poster": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_800/v1795172243/pool/thgbtrxd4rirwfbilqem.png", "url": "https://texaco.grupotxc.com/programacion/6b258c6944de18a213179b2a", "offers": []}];
-    const DJS = [{"num": "01", "name": "DJ Juanjo Palacios", "style": "TARDEO · HITS", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787073138/artists/ji5qvccwdxdx4zwlppxv.png", "url": "https://texaco.grupotxc.com/artistas/6a7e16432816ac81758dfa6d"}, {"num": "02", "name": "DJ Rajobos", "style": "CLUB · URBANA", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787073068/artists/jfjya5ylmzw5ddqwhoi7.png", "url": "https://texaco.grupotxc.com/artistas/6a830a83f6b980fdce1c3341"}, {"num": "03", "name": "DJ Mula", "style": "MIÉRCOLES · SHOWS", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787073192/artists/cqq0l8vuqeewqbw2t7lk.png", "url": "https://texaco.grupotxc.com/artistas/6a8492a608fddc8655a7f2ef"}, {"num": "04", "name": "Dj Nev", "style": "OPEN FORMAT", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787073230/artists/gwuhfipmkaz77otyjihl.png", "url": "https://texaco.grupotxc.com/artistas/6a8492cc08fddc8655a7f302"}, {"num": "05", "name": "Dj Sean Rich", "style": "POP · REGUETÓN", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787073283/artists/qphelojchyk2rlcqwqjp.png", "url": "https://texaco.grupotxc.com/artistas/6a84930108fddc8655a7f310"}, {"num": "06", "name": "DJ Pomata", "style": "VERANO · MAIN STAGE", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787073337/artists/psvk4arjteiocwlekazi.png", "url": "https://texaco.grupotxc.com/artistas/6a84933708fddc8655a7f328"}, {"num": "07", "name": "DJ Ivan Ortuño", "style": "HOUSE · COMMERCIAL", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787088790/artists/nq5tkmvmjgqjjqly5h5l.jpg", "url": "https://texaco.grupotxc.com/artistas/6a84cf90732a642daa9d7d7b"}, {"num": "08", "name": "Dj Adrukid", "style": "NIGHT SESSIONS", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787088854/artists/g2tuewqh3bxavclap2fm.jpg", "url": "https://texaco.grupotxc.com/artistas/6a84cfd5f1ceb43cbd2e7bb0"}, {"num": "09", "name": "Dj Pablo Musico", "style": "LIVE & SETS", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787088914/artists/filhkf0skjlgdihrtbre.png", "url": "https://texaco.grupotxc.com/artistas/6a84d00ff1ceb43cbd2e7bb8"}];
+    const DJS = [{"num": "01", "name": "DJ Juanjo Palacios", "style": "TARDEO · HITS", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787073138/artists/ji5qvccwdxdx4zwlppxv.png", "url": "https://texaco.grupotxc.com/artistas/6a7e16432816ac81758dfa6d"}, {"num": "02", "name": "DJ Rajobos", "style": "CLUB · URBANA", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787073068/artists/jfjya5ylmzw5ddqwhoi7.png", "url": "https://texaco.grupotxc.com/artistas/6a830a83f6b980fdce1c3341"}, {"num": "03", "name": "DJ Mula", "style": "MIÉRCOLES · SHOWS", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787073192/artists/cqq0l8vuqeewqbw2t7lk.png", "url": "https://texaco.grupotxc.com/artistas/6a8492a608fddc8655a7f2ef"}, {"num": "04", "name": "DJ Nev", "style": "OPEN FORMAT", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787073230/artists/gwuhfipmkaz77otyjihl.png", "url": "https://texaco.grupotxc.com/artistas/6a8492cc08fddc8655a7f302"}, {"num": "05", "name": "DJ Sean Rich", "style": "POP · REGUETÓN", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787073283/artists/qphelojchyk2rlcqwqjp.png", "url": "https://texaco.grupotxc.com/artistas/6a84930108fddc8655a7f310"}, {"num": "06", "name": "DJ Pomata", "style": "VERANO · MAIN STAGE", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787073337/artists/psvk4arjteiocwlekazi.png", "url": "https://texaco.grupotxc.com/artistas/6a84933708fddc8655a7f328"}, {"num": "07", "name": "DJ Iván Ortuño", "style": "HOUSE · COMMERCIAL", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787088790/artists/nq5tkmvmjgqjjqly5h5l.jpg", "url": "https://texaco.grupotxc.com/artistas/6a84cf90732a642daa9d7d7b"}, {"num": "08", "name": "DJ Adrukid", "style": "NIGHT SESSIONS", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787088854/artists/g2tuewqh3bxavclap2fm.jpg", "url": "https://texaco.grupotxc.com/artistas/6a84cfd5f1ceb43cbd2e7bb0"}, {"num": "09", "name": "DJ Pablo Músico", "style": "LIVE & SETS", "img": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_640,h_840,c_fill,g_face/v1787088914/artists/filhkf0skjlgdihrtbre.png", "url": "https://texaco.grupotxc.com/artistas/6a84d00ff1ceb43cbd2e7bb8"}];
     const GAL = [{"thumb": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_900,h_1100,c_fill/v1793464763/pool/pdafqqu2sis2zoyryvt6.jpg", "full": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_1500/v1793464763/pool/pdafqqu2sis2zoyryvt6.jpg"}, {"thumb": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_900,h_680,c_fill/v1793464014/pool/jcxs41seimxyg9ughkay.jpg", "full": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_1500/v1793464014/pool/jcxs41seimxyg9ughkay.jpg"}, {"thumb": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_900,h_680,c_fill/v1793463874/pool/nbb2krdxhmp802mlvu4r.jpg", "full": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_1500/v1793463874/pool/nbb2krdxhmp802mlvu4r.jpg"}, {"thumb": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_900,h_1100,c_fill/v1793463455/pool/xycimg8t9nrkwejsktgp.jpg", "full": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_1500/v1793463455/pool/xycimg8t9nrkwejsktgp.jpg"}, {"thumb": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_900,h_680,c_fill/v1793463153/pool/biljgxmgpxrxlju8ulee.jpg", "full": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_1500/v1793463153/pool/biljgxmgpxrxlju8ulee.jpg"}, {"thumb": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_900,h_680,c_fill/v1793462858/pool/yijnqcz49aycidp3rywg.jpg", "full": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_1500/v1793462858/pool/yijnqcz49aycidp3rywg.jpg"}, {"thumb": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_900,h_1100,c_fill/v1793462248/pool/xy5r8uw1h22cgogyopwh.jpg", "full": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_1500/v1793462248/pool/xy5r8uw1h22cgogyopwh.jpg"}, {"thumb": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_900,h_680,c_fill/v1793461761/pool/wwfg4wb0cwt1stbyjrq1.jpg", "full": "https://res.cloudinary.com/d8ugkk2h/image/upload/f_auto,q_auto,w_1500/v1793461761/pool/wwfg4wb0cwt1stbyjrq1.jpg"}];
 
     // Mark the 2 flagship spotlight events (configurable from admin in production!)
@@ -1223,28 +1353,36 @@
     const featuredEvents = EVENTS.filter(e => FEATURED_TITLES.includes(e.title));
     const weekEvents = EVENTS.filter(e => !FEATURED_TITLES.includes(e.title));
 
+    const WEEK_ORDER = [
+      'DOMINGOS TEXACO - El Último del año',
+      'Viernes Texaco',
+      'Sábado Texaco',
+      'DOMINGOS TEXACO - Edición Reyes',
+    ];
+    const orderedWeek = WEEK_ORDER.map(t => weekEvents.find(e => e.title === t)).filter(Boolean);
+
     function renderAgenda(filter = 'all') {
       const fList = featuredEvents.filter(e => filter === 'all' || e.cat === filter);
-      const wList = weekEvents.filter(e => filter === 'all' || e.cat === filter);
+      const wList = orderedWeek.filter(e => filter === 'all' || e.cat === filter);
 
-      document.getElementById('featuredDuo').innerHTML = (fList.length ? fList : []).map((ev, i) => {
+      document.getElementById('featuredDuo').innerHTML = fList.map((ev, i) => {
         const realIdx = EVENTS.indexOf(ev);
         const isGold = ev.title === 'NOCHEVIEJA 2026';
+        const priceSub = isGold ? '2.ª remesa actual · Lanzamiento 15 € agotado' : ev.sub;
         return `
           <article class="feat-card ${isGold ? 'gold-edge' : ''}" onclick="openEvent(${realIdx})">
             <div class="feat-media">
               <img src="${ev.poster}" alt="Cartel ${ev.title} en Texaco Alicante" />
-              <span class="feat-badge">★ Destacada ${i + 1}</span>
             </div>
             <div class="feat-body">
               <div>
-                <div class="feat-date">${ev.day} ${ev.mon} · ${ev.dow}</div>
+                <span class="feat-kicker">★ Destacada ${i + 1} · ${ev.dow} ${ev.day} ${ev.mon}</span>
                 <h3 class="feat-title">${ev.title}</h3>
                 <p class="feat-desc">${ev.desc}</p>
               </div>
               <div class="feat-foot">
-                <div class="feat-price"><strong>${ev.price}</strong><small>${ev.sub}</small></div>
-                <span class="btn-solid-${isGold ? 'gold' : 'red'}" style="min-height:40px; padding:0 18px; font-size:0.72rem;">Entradas →</span>
+                <div class="feat-price"><strong>${ev.price}</strong><small>${priceSub}</small></div>
+                <span class="btn-solid-${isGold ? 'gold' : 'red'}">Entradas →</span>
               </div>
             </div>
           </article>`;
@@ -1256,12 +1394,14 @@
           <article class="wk-card" onclick="openEvent(${realIdx})">
             <div class="wk-frame">
               <img src="${ev.poster}" alt="Cartel ${ev.title} en Texaco Alicante" loading="lazy" />
-              <span class="wk-tag">${ev.day} ${ev.mon}</span>
-              <span class="wk-price">${ev.price}</span>
             </div>
             <div class="wk-meta">
-              <small>${ev.label}</small>
+              <div class="wk-top-row">
+                <span class="wk-date-pill">${ev.dow} ${ev.day} ${ev.mon}</span>
+                <span class="wk-price-pill">${ev.price}</span>
+              </div>
               <h4>${ev.title}</h4>
+              <small>${ev.label}</small>
             </div>
           </article>`;
       }).join('') || '<p style="color:var(--soft); grid-column:1/-1;">No hay más fiestas en esta categoría esta semana.</p>';
@@ -1309,10 +1449,29 @@
       calIdx = Math.max(0, Math.min(MONTHS.length - 1, calIdx + delta));
       renderCalendar();
     }
+    let selectedCalKey = '2026-12-31';
+    function selectCalDay(key) {
+      selectedCalKey = key;
+      const evs = CAL_MAP[key] || [];
+      const box = document.getElementById('calDayDetail');
+      document.querySelectorAll('.cal-cell').forEach(c => c.classList.toggle('selected', c.dataset.key === key));
+      if (!evs.length) { box.classList.remove('open'); return; }
+      const [y, mo, d] = key.split('-');
+      const mName = mo === '12' ? 'DIC' : 'ENE';
+      box.innerHTML = `<div style="font-size:0.7rem;font-weight:700;letter-spacing:0.16em;color:var(--gold);margin-bottom:8px;">${d} ${mName} ${y} · PLANES EN TEXACO</div>` +
+        evs.map(x => {
+          const ev = EVENTS[Math.max(0, x.idx)];
+          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--hair);">
+            <div><strong style="font-family:var(--f-disp);font-size:0.95rem;">${ev.title}</strong><div style="font-size:0.75rem;color:var(--soft);">${ev.price} · ${ev.label}</div></div>
+            <button type="button" class="btn-solid-red" style="min-height:38px;padding:0 14px;font-size:0.7rem;white-space:nowrap;" onclick="openEvent(${Math.max(0, x.idx)})">Ver</button>
+          </div>`;
+        }).join('');
+      box.classList.add('open');
+    }
     function renderCalendar() {
       const m = MONTHS[calIdx];
       document.getElementById('calMonthTitle').textContent = m.name;
-      const firstDow = (new Date(m.year, m.month, 1).getDay() + 6) % 7; // Monday = 0
+      const firstDow = (new Date(m.year, m.month, 1).getDay() + 6) % 7;
       const daysInMonth = new Date(m.year, m.month + 1, 0).getDate();
       let cells = '';
       for (let i = 0; i < firstDow; i++) cells += '<div class="cal-cell empty"></div>';
@@ -1320,12 +1479,17 @@
         const key = `${m.year}-${String(m.month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const evs = CAL_MAP[key] || [];
         const isToday = key === '2026-12-26';
-        cells += `<div class="cal-cell ${evs.length ? 'has-ev' : ''} ${isToday ? 'is-today' : ''}">
-          <div class="cal-num">${d}${isToday ? '<span style="font-size:0.56rem;color:var(--gold);letter-spacing:0.1em;">HOY</span>' : ''}</div>
-          ${evs.map(x => `<button type="button" class="cal-chip ${x.cls}" onclick="openEvent(${Math.max(0, x.idx)})">${x.label}</button>`).join('')}
+        const isSel = key === selectedCalKey;
+        const clickAttr = evs.length ? `onclick="selectCalDay('${key}')"` : '';
+        cells += `<div class="cal-cell ${evs.length ? 'has-ev' : ''} ${isToday ? 'is-today' : ''} ${isSel ? 'selected' : ''}" data-key="${key}" ${clickAttr}>
+          <div class="cal-num">${d}${isToday ? '<span class="cal-today-tag" style="font-size:0.54rem;color:var(--gold);letter-spacing:0.1em;">HOY</span>' : ''}</div>
+          ${evs.map(x => `<button type="button" class="cal-chip ${x.cls}" onclick="event.stopPropagation();openEvent(${Math.max(0, x.idx)})">${x.label}</button>`).join('')}
+          ${evs.length ? `<div class="cal-dots">${evs.map(x => `<span class="cal-dot ${x.cls}"></span>`).join('')}</div>` : ''}
         </div>`;
       }
       document.getElementById('calGrid').innerHTML = cells;
+      if (m.year === 2026 && CAL_MAP[selectedCalKey]) selectCalDay(selectedCalKey);
+      else document.getElementById('calDayDetail').classList.remove('open');
     }
 
     // ================= FOOTBALL-STYLE ANIMATED DJ STAGE =================
@@ -1426,13 +1590,17 @@
       'Terraza VIP': 'Perfecta para arrancar el tardeo a las 16:00, cócteles y copas al aire libre junto a Playa de San Juan.'
     };
     let currentZone = 'Cabina DJ VIP';
+    function setVipZone(zoneName) {
+      currentZone = zoneName;
+      document.getElementById('vipZoneTitle').textContent = currentZone;
+      document.getElementById('vipZoneDesc').textContent = ZONE_DESC[currentZone] || '';
+      document.querySelectorAll('.fp-zone').forEach(x => x.classList.toggle('active', x.dataset.zone === zoneName));
+      document.querySelectorAll('.vip-mob-btn').forEach(b => b.classList.toggle('active', b.dataset.zone === zoneName));
+    }
+    document.querySelectorAll('.vip-mob-btn').forEach(b => b.addEventListener('click', () => setVipZone(b.dataset.zone)));
     document.querySelectorAll('.fp-zone').forEach(z => {
       const activate = () => {
-        document.querySelectorAll('.fp-zone').forEach(x => x.classList.remove('active'));
-        z.classList.add('active');
-        currentZone = z.dataset.zone;
-        document.getElementById('vipZoneTitle').textContent = currentZone;
-        document.getElementById('vipZoneDesc').textContent = ZONE_DESC[currentZone] || '';
+        setVipZone(z.dataset.zone);
       };
       z.addEventListener('click', activate);
       z.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
