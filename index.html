@@ -1496,6 +1496,47 @@
       .mobile-swipe-hint { display: none; }
     }
 
+
+    /* Header CTA responsive label (full on desktop, compact on phone) */
+    .cta-short { display: none; }
+    .header-cta { white-space: nowrap; }
+
+    @media (max-width: 760px) {
+      .site-header { height: 64px; }
+      :root { --header-h: 64px; }
+      .header-inner { padding: 0 14px; gap: 8px; flex-wrap: nowrap; }
+      .brand-link { min-width: 0; flex-shrink: 1; }
+      .brand-svg { height: 19px; width: auto; max-width: 118px; }
+      .header-actions { gap: 7px; flex-shrink: 0; }
+      .lang-btn { padding: 6px 10px; min-height: 36px; font-size: 0.72rem; flex-shrink: 0; }
+      .cta-full { display: none; }
+      .cta-short { display: inline; }
+      .header-cta {
+        padding: 0 13px !important;
+        min-height: 36px !important;
+        font-size: 0.76rem !important;
+        flex-shrink: 0;
+      }
+      .mobile-toggle {
+        width: 36px; height: 36px; min-height: 36px; flex-shrink: 0;
+        font-size: 1rem; padding: 0;
+      }
+      .mobile-jump-bar {
+        padding: 8px 12px;
+        gap: 6px;
+        scroll-padding-left: 12px;
+      }
+      .mobile-jump-bar a {
+        padding: 6px 10px;
+        font-size: 0.7rem;
+      }
+    }
+    @media (max-width: 360px) {
+      .brand-svg { height: 16px; max-width: 96px; }
+      .header-inner { padding: 0 10px; gap: 6px; }
+      .header-cta { padding: 0 10px !important; font-size: 0.72rem !important; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
     }
@@ -1541,7 +1582,7 @@
 
       <div class="header-actions">
         <button class="lang-btn" id="langBtn" type="button" aria-label="Cambiar idioma">EN</button>
-        <button class="btn-primary" type="button" onclick="openHubModal()" data-i18n="cta_book">Reservar / Entradas</button>
+        <button class="btn-primary header-cta" type="button" onclick="openHubModal()" aria-label="Reservar o Entradas"><span class="cta-full" data-i18n="cta_book">Reservar / Entradas</span><span class="cta-short" data-i18n="cta_book_short">Reservar</span></button>
         <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Abrir menú">☰</button>
       </div>
     </div>
@@ -2250,7 +2291,7 @@
     const i18n = {
       es: {
         nav_venues: 'Locales', nav_vouchers: 'Bonos y Eventos', nav_about: 'Grupo TXC', nav_reviews: 'Opiniones', nav_contact: 'Contacto',
-        cta_book: 'Reservar / Entradas',
+        cta_book: 'Reservar / Entradas', cta_book_short: 'Reservar',
         hero_eyebrow: 'Alicante · Playa de San Juan & Centro',
         hero_title: 'Gastronomía, tardeo y <em>vida nocturna</em> en Alicante.',
         hero_lead: 'Cinco espacios propios para cada momento del día: de la cocina de autor y el bistró al mejor tardeo, terraza y noches icónicas en Playa de San Juan.',
@@ -2259,7 +2300,7 @@
       },
       en: {
         nav_venues: 'Venues', nav_vouchers: 'Vouchers & Events', nav_about: 'About TXC', nav_reviews: 'Reviews', nav_contact: 'Contact',
-        cta_book: 'Book / Tickets',
+        cta_book: 'Book / Tickets', cta_book_short: 'Book',
         hero_eyebrow: 'Alicante · Playa de San Juan & City Centre',
         hero_title: 'Gastronomy, afternoon drinks &amp; <em>nightlife</em> in Alicante.',
         hero_lead: 'Five signature hospitality venues for every moment of the day — from fine dining and wine bistro to afternoon drinks, terrace vibes and iconic nights.',
